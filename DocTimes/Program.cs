@@ -1,4 +1,5 @@
 using DocTimes.Data;
+using DocTimes.Services.Healthcare;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Pms.Data.Repository.Accounts;
@@ -90,6 +91,12 @@ builder.Services.AddSingleton<TaskRepository>();
 builder.Services.AddSingleton<FileUploadService>();
 // Program.cs
 builder.Services.AddSingleton<ToastService>();
+
+// Healthcare/Doctor Booking Services
+builder.Services.AddScoped<DoctorService>();
+builder.Services.AddScoped<AppointmentService>();
+builder.Services.AddScoped<PatientService>();
+builder.Services.AddScoped<DoctorAvailabilityService>();
 
 var app = builder.Build();
 
